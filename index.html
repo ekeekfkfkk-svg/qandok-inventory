@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>QANDOK INVENTORY</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b2e;--panel2:#19243a;--line:#26344d;--text:#f3f6fc;--muted:#91a0b8;--accent:#8b5cf6;--cyan:#22d3ee;--green:#34d399;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#26345d 0,transparent 38%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:25px max(20px,calc((100% - 1200px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;font-size:24px;font-weight:900;color:white;box-shadow:0 8px 30px #8b5cf644}
+h1{font-size:20px;margin:0;letter-spacing:1px}header p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.wrap{max-width:1200px;margin:28px auto;padding:0 20px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+h2{font-size:21px;margin:0 0 6px}.sub{color:var(--muted);font-size:13px}
+button{border:0;border-radius:11px;padding:11px 16px;font-weight:700;font-family:inherit;cursor:pointer;transition:.2s}
+.primary{background:linear-gradient(135deg,var(--accent),#6d5ce7);color:white;box-shadow:0 8px 22px #8b5cf633}.primary:hover{transform:translateY(-2px)}
+.ghost{background:#202c43;color:#dce6f8;border:1px solid var(--line)}.danger{background:#3a2030;color:#ff9aae;border:1px solid #693044}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}.stat{background:linear-gradient(145deg,var(--panel),#111a2c);border:1px solid var(--line);border-radius:16px;padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:9px}.stat span{font-size:12px;color:var(--cyan)}
+.toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}.search{flex:1;min-width:210px}input,textarea,select{width:100%;background:#0d1526;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:90px;resize:vertical}.toolbar select{width:170px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.item{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}.photo{height:175px;background:#0d1526;display:grid;place-items:center;color:#50617d;font-size:42px;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover}.itembody{padding:15px}.itemhead{display:flex;justify-content:space-between;gap:8px;align-items:start}.item h3{margin:0;font-size:17px;overflow-wrap:anywhere}.code{color:var(--cyan);font-size:12px;margin-top:6px;direction:ltr;text-align:right}.prices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}.price{background:var(--panel2);padding:10px;border-radius:10px}.price small{display:block;color:var(--muted);font-size:11px}.price b{display:block;margin-top:5px;font-size:15px}.note{font-size:12px;color:#b3bfd2;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.actions{display:flex;gap:8px;margin-top:13px}.actions button{flex:1;padding:9px;font-size:12px}
+.empty{grid-column:1/-1;text-align:center;border:1px dashed var(--line);border-radius:16px;padding:45px 15px;color:var(--muted)}.empty b{display:block;color:var(--text);margin-bottom:8px}
+.modal{position:fixed;inset:0;background:#050914d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5;overflow:auto}.modal.show{display:flex}.dialog{width:min(600px,100%);background:#131d31;border:1px solid var(--line);border-radius:20px;padding:22px;max-height:95vh;overflow:auto}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialoghead h2{margin:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:12px;color:#b8c4d8}.full{grid-column:1/-1}.preview{width:100%;height:130px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;overflow:hidden;color:var(--muted)}.preview img{width:100%;height:100%;object-fit:contain}.dialogfoot{display:flex;gap:10px;margin-top:18px}.dialogfoot button{flex:1}.hint{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.wrap{margin:20px auto}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:20px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.toolbar select{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">Q</div><div><h1>QANDOK INVENTORY</h1><p>سیستەمی بەڕێوەبردنی کاڵاکان</p></div></div><div class="sub">کۆگای دیجیتاڵی تایبەت بە تۆ</div></header>
+<main class="wrap">
+ <div class="topline"><div><h2>کاڵاکانم</h2><div class="sub">هەموو نرخ، وێنە و زانیارییەکانت لە یەک شوێن</div></div><button class="primary" onclick="openForm()">＋ زیادکردنی کاڵای نوێ</button></div>
+ <section class="stats">
+  <div class="stat"><small>کۆی کاڵاکان</small><strong id="count">0</strong><span>کاڵای تۆمارکراو</span></div>
+  <div class="stat"><small>کۆی نرخی کڕین</small><strong id="buyTotal">$0</strong><span>بە پێی نرخە تۆمارکراوەکان</span></div>
+  <div class="stat"><small>کۆی نرخی فرۆشتن</small><strong id="sellTotal">$0</strong><span>بە پێی نرخە تۆمارکراوەکان</span></div>
+  <div class="stat"><small>قازانجی چاوەڕوانکراو</small><strong id="profit">$0</strong><span>جیاوازی نرخی فرۆشتن و کڕین</span></div>
+ </section>
+ <div class="toolbar"><input class="search" id="search" placeholder="گەڕان بە ناو یان کۆدی کاڵا..." oninput="render()"><select id="sort" onchange="render()"><option value="new">نوێترین</option><option value="name">ناو (ئەلفوبێ)</option><option value="buy">نرخی کڕین</option><option value="sell">نرخی فرۆشتن</option></select></div>
+ <section class="grid" id="items"></section>
+</main>
+<div class="modal" id="modal"><div class="dialog">
+ <div class="dialoghead"><h2 id="formTitle">زیادکردنی کاڵا</h2><button class="ghost" onclick="closeForm()">✕</button></div>
+ <form id="productForm" onsubmit="saveItem(event)">
+  <div class="formgrid">
+   <div class="field full"><label>وێنەی کاڵا</label><input type="file" id="image" accept="image/*" onchange="previewImage(event)"><div class="preview" id="preview">وێنە هەڵبژێرە</div></div>
+   <div class="field"><label>ناوی کاڵا *</label><input id="name" required placeholder="بۆ نموونە: مۆبایل"></div>
+   <div class="field"><label>کۆدی کاڵا / SKU</label><input id="code" placeholder="QK-001" dir="ltr"></div>
+   <div class="field"><label>نرخی کڕین</label><input id="buy" type="number" min="0" step="any" placeholder="0"></div>
+   <div class="field"><label>نرخی فرۆشتن</label><input id="sell" type="number" min="0" step="any" placeholder="0"></div>
+   <div class="field"><label>دراو</label><select id="currency"><option value="$">USD ($)</option><option value="IQD">IQD (دینار)</option><option value="€">EUR (€)</option></select></div>
+   <div class="field"><label>ژمارە / بڕ</label><input id="quantity" type="number" min="0" step="1" value="1"></div>
+   <div class="field full"><label>تێبینی و زانیاری زیاتر</label><textarea id="notes" placeholder="ڕەنگ، مۆدێل، بارودۆخ، شوێنی کاڵا..."></textarea></div>
+  </div>
+  <div class="hint">زانیارییەکان لەسەر ئەم ئامێرە لە وێبگەڕەکەتدا پاشەکەوت دەکرێن. وێنەی گەورە زۆر شوێن دەگرێت.</div>
+  <div class="dialogfoot"><button class="primary" type="submit">پاشەکەوتکردن</button><button class="ghost" type="button" onclick="closeForm()">پاشگەزبوونەوە</button></div>
+ </form>
+</div></div>
+<script>
+const KEY='qandok_inventory_v1';let products=JSON.parse(localStorage.getItem(KEY)||'[]');let editing=null,imageData='';
+const $=id=>document.getElementById(id);
+function money(n,c){let v=Number(n||0);return (c==='IQD'?v.toLocaleString('en-US',{maximumFractionDigits:0})+' IQD':c+v.toLocaleString('en-US',{maximumFractionDigits:2}));}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(products));}catch(e){alert('شوێنی پاشەکەوتکردن پڕ بووە. تکایە وێنەی بچووکتر بەکاربهێنە.');}}
+function stats(){ $('count').textContent=products.length;let buy=0,sell=0;products.forEach(p=>{let q=Number(p.quantity||1);buy+=Number(p.buy||0)*q;sell+=Number(p.sell||0)*q});$('buyTotal').textContent=money(buy,'$');$('sellTotal').textContent=money(sell,'$');$('profit').textContent=money(sell-buy,'$');}
+function render(){let q=$('search').value.trim().toLowerCase(),arr=products.filter(p=>(p.name+' '+p.code).toLowerCase().includes(q));let s=$('sort').value;arr.sort((a,b)=>s==='name'?a.name.localeCompare(b.name):s==='buy'?b.buy-a.buy:s==='sell'?b.sell-a.sell:b.created-a.created);
+$('items').innerHTML='';if(!arr.length){$('items').innerHTML='<div class="empty"><b>هێشتا هیچ کاڵایەک تۆمار نەکراوە</b>یەکەم کاڵاکەت زیاد بکە بۆ دەستپێکردن.</div>';stats();return;}
+arr.forEach(p=>{let d=document.createElement('article');d.className='item';let photo=p.image?`<img src="${p.image}" alt="">`:'▧';d.innerHTML=`<div class="photo">${photo}</div><div class="itembody"><div class="itemhead"><div><h3></h3><div class="code"></div></div></div><div class="prices"><div class="price"><small>نرخی کڕین</small><b></b></div><div class="price"><small>نرخی فرۆشتن</small><b></b></div></div><div class="note"></div><div class="sub" style="margin-top:8px">بڕ: ${Number(p.quantity||1)}</div><div class="actions"><button class="ghost edit">دەستکاری</button><button class="danger delete">سڕینەوە</button></div></div>`;
+d.querySelector('h3').textContent=p.name;d.querySelector('.code').textContent=p.code?'کۆد: '+p.code:'بێ کۆد';d.querySelectorAll('.price b')[0].textContent=money(p.buy,p.currency);d.querySelectorAll('.price b')[1].textContent=money(p.sell,p.currency);d.querySelector('.note').textContent=p.notes||'تێبینی نییە';d.querySelector('.edit').onclick=()=>openForm(p.id);d.querySelector('.delete').onclick=()=>removeItem(p.id);$('items').appendChild(d);});stats();}
+function openForm(id=null){editing=id;imageData='';$('productForm').reset();$('quantity').value=1;$('preview').textContent='وێنە هەڵبژێرە';$('formTitle').textContent=id?'دەستکاریکردنی کاڵا':'زیادکردنی کاڵای نوێ';if(id){let p=products.find(x=>x.id===id);['name','code','buy','sell','currency','quantity','notes'].forEach(k=>$(k).value=p[k]??(k==='currency'?'$':''));imageData=p.image||'';if(imageData)$('preview').innerHTML=`<img src="${imageData}">`;else $('preview').textContent='وێنە نییە';}$('modal').classList.add('show');}
+function closeForm(){$('modal').classList.remove('show');}
+function previewImage(e){let f=e.target.files[0];if(!f)return;if(f.size>5*1024*1024){alert('تکایە وێنەیەک هەڵبژێرە کە لە 5MB بچووکتر بێت.');e.target.value='';return;}let r=new FileReader();r.onload=()=>{imageData=r.result;$('preview').innerHTML=`<img src="${imageData}">`};r.readAsDataURL(f);}
+function saveItem(e){e.preventDefault();let old=editing?products.find(p=>p.id===editing):null;let p={id:editing||Date.now().toString(),name:$('name').value.trim(),code:$('code').value.trim(),buy:Number($('buy').value||0),sell:Number($('sell').value||0),currency:$('currency').value,quantity:Number($('quantity').value||1),notes:$('notes').value.trim(),image:imageData||old?.image||'',created:old?.created||Date.now()};if(old)products=products.map(x=>x.id===editing?p:x);else products.unshift(p);persist();closeForm();render();}
+function removeItem(id){if(!confirm('دڵنیایت لە سڕینەوەی ئەم کاڵایە؟'))return;products=products.filter(p=>p.id!==id);persist();render();}
+render();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script>
+</body></html>
